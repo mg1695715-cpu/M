@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MODA — Boutique de vêtements</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e8590c">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#faf6f1;--card:#fff;--ink:#1c1917;--mut:#78716c;--line:#e7e0d8;--acc:#e8590c;--acc2:#c2255c;--wave:#1dc8f2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#14110f;--card:#211d1a;--ink:#f5efe8;--mut:#a8a29e;--line:#3a332e}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;min-height:100vh;display:flex;justify-content:center}
+#app{width:100%;max-width:480px;min-height:100vh;padding-bottom:84px}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+input,select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;width:100%;outline:none}
+input:focus{border-color:var(--acc)}
+.hero{background:linear-gradient(145deg,#e8590c,#c2255c 60%,#7048e8);color:#fff;padding:52px 24px 38px;border-radius:0 0 30px 30px}
+.hero h1{font-size:38px;letter-spacing:6px}.hero p{opacity:.92;margin-top:8px}
+.card{background:var(--card);border-radius:20px;padding:20px;margin:-22px 16px 0;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:4px;gap:4px;margin-bottom:12px}
+.seg button{flex:1;padding:10px;border-radius:9px;font-weight:600;color:var(--mut)}.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.f{display:flex;flex-direction:column;gap:10px}
+.btn{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;padding:14px;border-radius:14px;font-weight:700;width:100%;font-size:15px}
+.btn.ghost{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}.btn.wave{background:var(--wave);color:#06303b}.btn.sm{padding:8px;font-size:13px;border-radius:10px;width:auto}
+.err{color:#e03131;font-size:13px;min-height:16px}
+.top{padding:20px 16px 4px;display:flex;justify-content:space-between;align-items:center}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;display:grid;place-items:center;font-weight:700}
+.chips{display:flex;gap:8px;padding:8px 16px;overflow-x:auto}.chips button{padding:9px 16px;border-radius:99px;background:var(--card);border:1.5px solid var(--line);white-space:nowrap;font-weight:600}.chips button.on{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:8px 16px}
+.p{background:var(--card);border-radius:18px;overflow:hidden;text-align:left;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.im{aspect-ratio:1;background:color-mix(in srgb,var(--acc) 14%,var(--card));display:grid;place-items:center;overflow:hidden}.im img{width:100%;height:100%;object-fit:cover}.im b{font-size:44px;color:var(--acc)}
+.in{padding:10px 12px 12px}.in div{font-weight:600;font-size:14px}.in span{color:var(--acc);font-weight:700;font-size:14px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--card);border-top:1px solid var(--line);display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mut);padding:5px 2px;position:relative}.nav button.on{color:var(--acc);font-weight:700}.nav i{font-style:normal;font-size:20px}
+.bd{position:absolute;top:0;right:18%;background:var(--acc2);color:#fff;border-radius:99px;font-size:10px;padding:1px 6px}
+.bk{padding:16px}.back{font-weight:600;margin-bottom:10px}
+.big{border-radius:24px;aspect-ratio:1.1;background:color-mix(in srgb,var(--acc) 14%,var(--card));display:grid;place-items:center;overflow:hidden}.big img{width:100%;height:100%;object-fit:cover}.big b{font-size:80px;color:var(--acc)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.row.t{font-weight:800;font-size:18px}
+.sz{display:flex;gap:8px;margin:8px 0 16px;flex-wrap:wrap}.sz button{min-width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line);font-weight:700;background:var(--card)}.sz button.on{background:var(--ink);color:var(--bg)}
+.li,.sum{background:var(--card);border-radius:16px;padding:14px;margin:10px 0;display:flex;gap:10px}.sum{flex-direction:column}.li{align-items:center}
+.qty{display:flex;align-items:center;gap:10px}.qty button{width:30px;height:30px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-weight:700}
+.wv{border:2px solid var(--wave);border-radius:18px;padding:16px;background:var(--card);margin:12px 0}.num{font-size:26px;font-weight:800;letter-spacing:1px;margin:8px 0}
+.st{display:inline-block;background:#fff3bf;color:#7a5b00;border-radius:99px;font-size:12px;font-weight:700;padding:3px 10px}
+.empty{text-align:center;color:var(--mut);padding:60px 20px}.empty i{font-size:52px;font-style:normal;display:block}
+.sh{height:calc(100vh - 84px);overflow-y:scroll;scroll-snap-type:y mandatory;background:#000}.sv{height:calc(100vh - 84px);scroll-snap-align:start;position:relative;display:grid}.sv video{width:100%;height:100%;object-fit:cover}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:60px 16px 20px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.ck{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));width:calc(100% - 24px);max-width:456px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:20}.ck p{font-size:13px;color:var(--mut);margin:6px 0 12px}.ck .row{gap:8px}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;z-index:30}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* ====== À REMPLIR (voir le guide) ====== */
+const CFG={url:"COLLE_ICI_URL_SUPABASE",key:"COLLE_ICI_CLE_ANON",admin:"TON_EMAIL@exemple.com",wave:"05 01 48 31 84",ship:1500,brand:"MODA"};
+/* ======================================= */
+const $=id=>document.getElementById(id),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),fmt=n=>Number(n).toLocaleString("fr-FR")+" FCFA",dg=s=>String(s).replace(/\D/g,""),val=id=>$(id)?$(id).value.trim():"";
+const CK=localStorage.getItem("m_ck"),ready=/^https:\/\/[^.]+\.supabase\.co/.test(CFG.url);
+let sb=null;if(ready)try{sb=supabase.createClient(CFG.url,CFG.key,{auth:{storage:CK==="yes"?localStorage:sessionStorage}})}catch(e){}
+let S={u:null,tab:"shop",view:null,P:[],V:[],O:[],cart:[],cat:"Tous",size:"M",mode:"signup",chan:"email",err:"",busy:false,toast:"",inst:false,boot:true},DP=null;
+try{if(CK==="yes")S.cart=JSON.parse(localStorage.getItem("m_cart")||"[]")}catch(e){}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();DP=e;render()});
+const isAdm=()=>S.u&&S.u.email&&S.u.email.toLowerCase()===CFG.admin.toLowerCase(),go=f=>{f();render()},prod=id=>S.P.find(p=>p.id===id);
+const saveCart=()=>{if(CK==="yes")try{localStorage.setItem("m_cart",JSON.stringify(S.cart))}catch(e){}};
+function toast(m){S.toast=m;render();setTimeout(()=>{S.toast="";render()},2200)}
+const cartN=()=>S.cart.reduce((a,c)=>a+c.q,0),sub=()=>S.cart.reduce((a,c)=>a+(prod(c.id)?prod(c.id).price*c.q:0),0);
+
+async function load(){
+const[a,b]=await Promise.all([sb.from("products").select("*").order("id",{ascending:false}),sb.from("videos").select("*").order("id",{ascending:false})]);
+S.P=a.data||[];S.V=b.data||[];S.cart=S.cart.filter(c=>prod(c.id));
+if(S.u){const o=await sb.from("orders").select("*").order("id",{ascending:false});S.O=o.data||[]}}
+async function init(){
+if(sb){try{const{data}=await sb.auth.getSession();S.u=data.session?data.session.user:null;sb.auth.onAuthStateChange((_e,s)=>{S.u=s?s.user:null});await load()}catch(e){S.err="Connexion au serveur impossible."}}
+S.boot=false;render()}
+
+function authV(){const su=S.mode==="signup",em=S.chan==="email";
+return `<div class="hero"><h1>${CFG.brand}</h1><p>La mode qui te ressemble, livrée chez toi. Connecte-toi pour commander.</p></div>
+<div class="card"><div class="seg"><button class="${su?"on":""}" onclick="go(()=>{S.mode='signup';S.err=''})">Inscription</button><button class="${su?"":"on"}" onclick="go(()=>{S.mode='login';S.err=''})">Connexion</button></div>
+<div class="seg"><button class="${em?"on":""}" onclick="go(()=>{S.chan='email';S.err=''})">✉️ E-mail</button><button class="${em?"":"on"}" onclick="go(()=>{S.chan='tel';S.err=''})">📱 Téléphone</button></div>
+<div class="f">${su?`<input id="nm" placeholder="Ton prénom et nom">`:""}<input id="ct" ${em?`type="email" placeholder="Adresse e-mail"`:`type="tel" placeholder="Numéro de téléphone"`}><input id="pw" type="password" placeholder="Mot de passe (6 caractères min.)"><div class="err">${esc(S.err)}</div><button class="btn" ${S.busy?"disabled":""} onclick="submitAuth()">${S.busy?"Patiente…":su?"Créer mon compte":"Me connecter"}</button></div></div><div style="padding:0 16px 24px">${inst()}</div>`}
+async function submitAuth(){
+const em=S.chan==="email",ct=val("ct"),pw=$("pw").value,nm=val("nm"),d=dg(ct);let e="";
+if(em&&!/^\S+@\S+\.\S+$/.test(ct))e="Adresse e-mail invalide.";else if(!em&&d.length<8)e="Numéro de téléphone invalide.";else if(pw.length<6)e="Mot de passe : 6 caractères minimum.";else if(S.mode==="signup"&&nm.length<2)e="Indique ton nom.";
+if(e){S.err=e;return render()}
+const email=em?ct.toLowerCase():d+"@tel.moda.app";S.busy=true;render();
+const r=S.mode==="signup"?await sb.auth.signUp({email,password:pw,options:{data:{name:nm.replace(/[<>&"]/g,""),contact:ct}}}):await sb.auth.signInWithPassword({email,password:pw});
+S.busy=false;
+if(r.error){const m=r.error.message;S.err=/already|registered/i.test(m)?"Ce compte existe déjà, connecte-toi.":/invalid login/i.test(m)?"Identifiants incorrects.":"Erreur : "+m}
+else if(!r.data.session)S.err="Compte créé. Confirme ton e-mail puis connecte-toi.";
+else{S.u=r.data.user;S.err="";S.tab="shop";await load()}
+render()}
+async function logout(){await sb.auth.signOut();S.u=null;S.O=[];S.view=null;render()}
+const nameU=()=>(S.u.user_metadata&&S.u.user_metadata.name)||"Client",contU=()=>(S.u.user_metadata&&S.u.user_metadata.contact)||S.u.email;
+
+function inst(){if(DP)return `<button class="btn" style="margin-top:10px" onclick="DP.prompt();DP=null">📲 Installer l’appli</button>`;
+return S.inst?`<div class="sum" style="margin-top:12px"><b>📲 Installer l’appli</b><div style="font-size:14px;line-height:1.6"><b>Android (Chrome)</b> : touche ⋮ puis « Installer l’application ».<br><b>iPhone (Safari)</b> : Partager ⬆️ puis « Sur l’écran d’accueil ».</div></div>`:`<button class="btn ghost" style="margin-top:10px" onclick="go(()=>S.inst=true)">📲 Installer l’appli</button>`}
+const banner=()=>CK?"":`<div class="ck"><b>🍪 Cookies</b><p>Nous utilisons des cookies pour garder ta connexion et ton panier sur cet appareil.</p><div class="row"><button class="btn ghost" onclick="ck('no')">Refuser</button><button class="btn" onclick="ck('yes')">Accepter</button></div></div>`;
+function ck(v){localStorage.setItem("m_ck",v);location.reload()}
+
+function shopV(){
+if(!S.P.length)return `<div class="top"><div><small>Bienvenue 👋</small><h2>${esc(nameU().split(" ")[0])}</h2></div></div><div class="empty"><i>🛍️</i><h3>La boutique ouvre bientôt</h3><p>${isAdm()?"Ajoute ton premier article dans l’onglet Admin.":"De nouveaux articles arrivent très vite."}</p></div>`;
+const cats=["Tous",...new Set(S.P.map(p=>p.category).filter(Boolean))],l=S.P.filter(p=>S.cat==="Tous"||p.category===S.cat);
+return `<div class="top"><div><small>Bienvenue 👋</small><h2>${esc(nameU().split(" ")[0])}</h2></div><div class="av">${esc(nameU()[0].toUpperCase())}</div></div>
+<div class="chips">${cats.map(c=>`<button class="${S.cat===c?"on":""}" onclick="go(()=>S.cat='${esc(c)}')">${esc(c)}</button>`).join("")}</div>
+<div class="grid">${l.map(p=>`<button class="p" onclick="openP(${p.id})"><div class="im">${p.image_url?`<img src="${esc(p.image_url)}" alt="">`:`<b>${esc(p.name[0].toUpperCase())}</b>`}</div><div class="in"><div>${esc(p.name)}</div><span>${fmt(p.price)}</span></div></button>`).join("")}</div>`}
+function openP(id){const p=prod(id);S.view={t:"prod",id};S.size=p.category==="Chaussures"?"41":"M";S.tab="shop";render()}
+function prodV(){const p=prod(S.view.id),z=p.category==="Chaussures"?["39","40","41","42","43"]:["S","M","L","XL"];
+return `<div class="bk"><button class="back" onclick="go(()=>S.view=null)">← Retour</button><div class="big">${p.image_url?`<img src="${esc(p.image_url)}" alt="">`:`<b>${esc(p.name[0].toUpperCase())}</b>`}</div>
+<div class="row" style="margin:16px 0 12px"><h2>${esc(p.name)}</h2><b style="color:var(--acc);font-size:19px">${fmt(p.price)}</b></div><b>Taille</b><div class="sz">${z.map(s=>`<button class="${S.size===s?"on":""}" onclick="go(()=>S.size='${s}')">${s}</button>`).join("")}</div><button class="btn" onclick="addC(${p.id})">Ajouter au panier</button></div>`}
+function addC(id){const c=S.cart.find(x=>x.id===id&&x.s===S.size);c?c.q++:S.cart.push({id,s:S.size,q:1});saveCart();S.view=null;toast("Ajouté au panier ✓")}
+function chq(i,d){S.cart[i].q+=d;if(S.cart[i].q<1)S.cart.splice(i,1);saveCart();render()}
+function cartV(){if(!S.cart.length)return `<div class="empty"><i>🛒</i><h3>Ton panier est vide</h3></div>`;
+return `<div class="bk"><h2 style="margin-bottom:10px">Mon panier</h2>${S.cart.map((c,i)=>{const p=prod(c.id);return `<div class="li"><div style="flex:1"><b style="font-size:14px">${esc(p.name)}</b><div style="color:var(--mut);font-size:12px">Taille ${c.s}</div><b style="color:var(--acc)">${fmt(p.price*c.q)}</b></div><div class="qty"><button onclick="chq(${i},-1)">−</button><b>${c.q}</b><button onclick="chq(${i},1)">+</button></div></div>`}).join("")}
+<div class="sum"><div class="row"><span>Sous-total</span><b>${fmt(sub())}</b></div><div class="row"><span>Livraison</span><b>${fmt(CFG.ship)}</b></div><div class="row t"><span>Total</span><span>${fmt(sub()+CFG.ship)}</span></div></div><button class="btn" onclick="go(()=>{S.view={t:'pay'};S.err=''})">Passer au paiement</button></div>`}
+function payV(){const t=sub()+CFG.ship;
+return `<div class="bk"><button class="back" onclick="go(()=>S.view=null)">← Retour</button><h2>Paiement</h2><div class="f" style="margin:12px 0"><input id="ad" placeholder="Adresse de livraison (commune, quartier)"></div>
+<div class="wv"><b>Paiement Wave</b><p style="color:var(--mut);font-size:14px;margin-top:6px">1. Ouvre Wave et envoie <b style="color:var(--ink)">${fmt(t)}</b> au numéro :</p><div class="num">${CFG.wave}</div><button class="btn ghost" onclick="copyN()">Copier le numéro</button>
+<p style="color:var(--mut);font-size:14px;margin:10px 0">2. Saisis ton numéro Wave et la référence de transaction :</p><div class="f"><input id="wn" type="tel" placeholder="Ton numéro Wave"><input id="wr" placeholder="Référence de la transaction"><div class="err">${esc(S.err)}</div></div></div><button class="btn wave" ${S.busy?"disabled":""} onclick="confirmPay()">${S.busy?"Envoi…":"J’ai payé "+fmt(t)}</button></div>`}
+function copyN(){try{navigator.clipboard.writeText(dg(CFG.wave));toast("Numéro copié ✓")}catch(e){toast(CFG.wave)}}
+async function confirmPay(){const ad=val("ad"),wn=val("wn"),wr=val("wr");let e="";
+if(ad.length<4)e="Indique ton adresse.";else if(dg(wn).length<8)e="Numéro Wave invalide.";else if(wr.length<4)e="Saisis la référence.";
+if(e){S.err=e;return render()}
+S.busy=true;render();
+const items=S.cart.map(c=>({n:prod(c.id).name,s:c.s,q:c.q,pr:prod(c.id).price})),r=await sb.from("orders").insert({user_name:nameU(),contact:contU(),address:ad,items,total:sub()+CFG.ship,wave_number:wn,wave_ref:wr}).select().single();
+S.busy=false;
+if(r.error){S.err="Commande non envoyée : "+r.error.message;return render()}
+S.cart=[];saveCart();S.err="";await load();S.view={t:"done",id:r.data.id};render()}
+const doneV=()=>`<div class="bk" style="text-align:center"><div class="av" style="width:84px;height:84px;font-size:44px;margin:40px auto 16px;background:#2f9e44">✓</div><h2>Commande envoyée !</h2><p style="color:var(--mut);margin:8px 0 20px">Commande n° ${S.view.id}. Nous vérifions ton paiement Wave puis préparons ta livraison.</p><button class="btn" onclick="go(()=>{S.view=null;S.tab='orders'})">Voir mes achats</button></div>`;
+const stCol=s=>s==="Livrée"?"background:#d3f9d8;color:#1b6b2b":s==="Payée"?"background:#d0ebff;color:#1864ab":"";
+function ordCard(o,a){return `<div class="sum"><div class="row"><b>N° ${o.id}</b><span class="st" style="${stCol(o.status)}">${esc(o.status)}</span></div><small style="color:var(--mut)">${new Date(o.created_at).toLocaleDateString("fr-FR")}${a?" · "+esc(o.user_name)+" · "+esc(o.contact):""}</small>${o.items.map(i=>`<div style="font-size:14px">${i.q} × ${esc(i.n)} (${esc(i.s)})</div>`).join("")}${a?`<small>Livraison : ${esc(o.address)}<br>Wave : ${esc(o.wave_number)} · réf. ${esc(o.wave_ref)}</small><div class="row"><button class="btn sm ghost" onclick="setSt(${o.id},'Payée')">Payée</button><button class="btn sm ghost" onclick="setSt(${o.id},'Livrée')">Livrée</button><button class="btn sm ghost" onclick="setSt(${o.id},'Annulée')">Annulée</button></div>`:""}<div class="row t"><span>Total</span><span>${fmt(o.total)}</span></div></div>`}
+function ordV(){const m=S.O.filter(o=>o.user_id===S.u.id);return m.length?`<div class="bk"><h2 style="margin-bottom:6px">Mes achats</h2>${m.map(o=>ordCard(o,false)).join("")}</div>`:`<div class="empty"><i>📦</i><h3>Aucun achat pour l’instant</h3></div>`}
+function profV(){return `<div class="hero" style="text-align:center;padding:44px 24px 34px"><div class="av" style="width:76px;height:76px;font-size:30px;margin:0 auto 10px;background:rgba(255,255,255,.25)">${esc(nameU()[0].toUpperCase())}</div><h2>${esc(nameU())}</h2><p>${esc(contU())}</p></div><div class="bk">${inst()}<button class="btn ghost" style="margin:10px 0" onclick="localStorage.removeItem('m_ck');location.reload()">🍪 Gérer les cookies</button><button class="btn ghost" onclick="logout()">Se déconnecter</button></div>`}
+function shortsV(){if(!S.V.length)return `<div class="empty"><i>🎬</i><h3>Pas encore de vidéo</h3></div>`;
+return `<div class="sh">${S.V.map(v=>`<div class="sv"><video src="${esc(v.url)}" loop muted playsinline preload="metadata" onclick="this.muted=!this.muted"></video><div class="cap"><b>${esc(v.title)}</b>${v.product_id&&prod(v.product_id)?`<br><button class="btn sm" style="margin-top:8px" onclick="openP(${v.product_id})">Voir l’article</button>`:""}<div style="font-size:12px;opacity:.8;margin-top:6px">Touche la vidéo pour le son</div></div></div>`).join("")}</div>`}
+function watchV(){const vs=document.querySelectorAll(".sv video");if(!vs.length)return;const io=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()}),{threshold:.6});vs.forEach(v=>io.observe(v))}
+
+function admV(){if(!isAdm())return "";const o=S.O;
+return `<div class="bk"><h2>Espace chef 🛠️</h2><p style="color:var(--mut);font-size:13px;margin:6px 0">Toi seul peux modifier la boutique. Les changements sont visibles tout de suite par tous les clients.</p>
+<div class="sum"><b>Commandes à traiter (${o.length})</b></div>${o.map(x=>ordCard(x,true)).join("")||"<small>Aucune commande.</small>"}
+<div class="sum"><b>Nouvel article</b><input id="an" placeholder="Nom de l’article"><input id="ap" type="number" placeholder="Prix en FCFA"><select id="ac"><option>Hommes</option><option>Femmes</option><option>Chaussures</option><option>Enfants</option></select><input id="ai" type="file" accept="image/*"><div class="err" id="ae"></div><button class="btn" onclick="addArt()">Publier l’article</button></div>
+<div class="sum"><b>Nouvelle vidéo publicitaire</b><input id="vt" placeholder="Titre de la vidéo"><select id="vp"><option value="">Aucun article lié</option>${S.P.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select><input id="vf" type="file" accept="video/*"><div class="err" id="ve"></div><button class="btn" onclick="addVid()">Publier la vidéo</button></div>
+<div class="sum"><b>Mes articles</b>${S.P.map(p=>`<div class="row"><span style="font-size:14px">${esc(p.name)}</span><span><input style="width:100px;padding:8px" type="number" value="${p.price}" onchange="setPr(${p.id},this.value)"> <button onclick="delRow('products',${p.id})">🗑️</button></span></div>`).join("")||"<small>Aucun article.</small>"}</div>
+<div class="sum"><b>Mes vidéos</b>${S.V.map(v=>`<div class="row"><span style="font-size:14px">${esc(v.title)}</span><button onclick="delRow('videos',${v.id})">🗑️</button></div>`).join("")||"<small>Aucune vidéo.</small>"}</div></div>`}
+async function up(f){const n=Date.now()+"-"+f.name.replace(/[^\w.]/g,"_"),r=await sb.storage.from("media").upload(n,f);if(r.error)throw r.error;return sb.storage.from("media").getPublicUrl(n).data.publicUrl}
+async function addArt(){const n=val("an").replace(/[<>&"]/g,""),p=parseInt(val("ap"),10),f=$("ai").files[0],m=$("ae");
+if(n.length<2||!(p>0)){m.textContent="Nom et prix valides requis.";return}m.textContent="Envoi…";
+try{const u=f?await up(f):null,r=await sb.from("products").insert({name:n,price:p,category:$("ac").value,image_url:u});if(r.error)throw r.error;await load();toast("Article publié ✓")}catch(e){m.textContent="Échec : "+e.message}}
+async function addVid(){const t=val("vt").replace(/[<>&"]/g,""),f=$("vf").files[0],m=$("ve");
+if(t.length<2||!f){m.textContent="Titre et vidéo requis.";return}m.textContent="Envoi de la vidéo…";
+try{const u=await up(f),r=await sb.from("videos").insert({title:t,url:u,product_id:parseInt($("vp").value,10)||null});if(r.error)throw r.error;await load();toast("Vidéo publiée ✓")}catch(e){m.textContent="Échec : "+e.message}}
+async function setPr(id,v){const n=parseInt(v,10);if(!(n>0))return;const r=await sb.from("products").update({price:n}).eq("id",id);await load();toast(r.error?"Échec":"Prix modifié ✓")}
+async function delRow(t,id){await sb.from(t).delete().eq("id",id);await load();render()}
+async function setSt(id,s){await sb.from("orders").update({status:s}).eq("id",id);await load();render()}
+
+function render(){const keep={};["ct","pw","nm","ad","wn","wr","an","ap","vt"].forEach(i=>{if($(i))keep[i]=$(i).value});let h;
+if(!ready)h=`<div class="empty"><i>⚙️</i><h3>Configuration manquante</h3><p>Ouvre index.html et remplace COLLE_ICI_URL_SUPABASE et COLLE_ICI_CLE_ANON (voir le guide).</p></div>`;
+else if(S.boot)h=`<div class="empty"><i>⏳</i><p>Chargement…</p></div>`;
+else if(!S.u)h=authV();
+else{const v=S.view;h=v&&v.t==="prod"?prodV():v&&v.t==="pay"?payV():v&&v.t==="done"?doneV():{shop:shopV,shorts:shortsV,cart:cartV,orders:ordV,profile:profV,admin:admV}[S.tab]();
+const T=[["shop","🏬","Articles"],["shorts","🎬","Shorts"],["cart","🛒","Panier"],["orders","📦","Achats"],["profile","👤","Profil"]];if(isAdm())T.push(["admin","🛠️","Admin"]);
+h+=`<div class="nav">${T.map(t=>`<button class="${S.tab===t[0]?"on":""}" onclick="go(()=>{S.tab='${t[0]}';S.view=null;S.err=''})"><i>${t[1]}</i>${t[2]}${t[0]==="cart"&&cartN()?`<span class="bd">${cartN()}</span>`:""}</button>`).join("")}</div>`}
+$("app").innerHTML=h+banner()+(S.toast?`<div class="toast">${esc(S.toast)}</div>`:"");
+Object.keys(keep).forEach(i=>{if($(i))$(i).value=keep[i]});watchV()}
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+render();init();
+</script>
+</body>
+</html>
